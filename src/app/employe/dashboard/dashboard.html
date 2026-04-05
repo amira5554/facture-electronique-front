@@ -1,0 +1,69 @@
+<div class="layout">
+  <div class="sidebar">
+    <div class="sidebar-header">
+      <h2>🧾 Facture</h2>
+      <p>Électronique</p>
+    </div>
+    <nav class="sidebar-nav">
+      <a class="nav-item active">📊 Dashboard</a>
+      <a class="nav-item">➕ Créer Facture</a>
+      <a class="nav-item">📄 Mes Factures</a>
+      <a class="nav-item">📤 Soumettre Facture</a>
+    </nav>
+    <div class="sidebar-footer">
+      <button class="logout-btn" (click)="logout()">
+        🚪 Déconnexion
+      </button>
+    </div>
+  </div>
+
+  <div class="main-content">
+    <div class="header">
+      <div>
+        <h1>Dashboard Employé</h1>
+        <p>Bienvenue, {{ nom }} {{ prenom }}</p>
+      </div>
+      <span class="role-badge">EMPLOYÉ</span>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card blue">
+        <div class="stat-icon">📄</div>
+        <div class="stat-info">
+          <h3>{{ stats.totalFactures }}</h3>
+          <p>Total Factures</p>
+        </div>
+      </div>
+      <div class="stat-card grey">
+        <div class="stat-icon">📝</div>
+        <div class="stat-info">
+          <h3>{{ stats.brouillons }}</h3>
+          <p>Brouillons</p>
+        </div>
+      </div>
+      <div class="stat-card orange">
+        <div class="stat-icon">📤</div>
+        <div class="stat-info">
+          <h3>{{ stats.soumises }}</h3>
+          <p>Soumises</p>
+        </div>
+      </div>
+      <div class="stat-card green">
+        <div class="stat-icon">✅</div>
+        <div class="stat-info">
+          <h3>{{ stats.validees }}</h3>
+          <p>Validées</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="actions-section">
+      <h2>Actions rapides</h2>
+      <div class="actions-grid">
+        <button class="action-btn blue">➕ Créer une facture</button>
+        <button class="action-btn orange">📤 Soumettre une facture</button>
+        <button class="action-btn grey">📄 Voir mes factures</button>
+      </div>
+    </div>
+  </div>
+</div>

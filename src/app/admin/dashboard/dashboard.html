@@ -1,0 +1,192 @@
+<div class="flex h-screen bg-slate-50 overflow-hidden">
+
+  <!-- Sidebar -->
+  <aside class="w-64 bg-gradient-to-b from-indigo-900 via-indigo-800 to-purple-900 text-white flex flex-col shadow-2xl flex-shrink-0">
+
+    <div class="p-6 border-b border-white/10">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 bg-white rounded-xl flex items-center justify-center shadow-lg">
+          <span class="text-indigo-900 font-bold text-lg">F</span>
+        </div>
+        <div>
+          <h1 class="font-bold text-lg leading-tight">Facture</h1>
+          <p class="text-indigo-300 text-xs">Électronique</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="px-4 py-2 mt-2">
+      <p class="text-indigo-400 text-xs font-semibold uppercase tracking-wider px-3 mb-1">MAIN</p>
+    </div>
+
+    <nav class="flex-1 px-4 space-y-1">
+      <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl bg-white/20 text-white font-medium cursor-pointer text-sm">
+        <span class="text-lg">📊</span> Admin Dashboard
+      </a>
+      <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-white/10 text-indigo-200 cursor-pointer transition text-sm">
+        <span class="text-lg">🏢</span> Entreprises
+      </a>
+      <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-white/10 text-indigo-200 cursor-pointer transition text-sm">
+        <span class="text-lg">👥</span> Utilisateurs
+      </a>
+      <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-white/10 text-indigo-200 cursor-pointer transition text-sm">
+        <span class="text-lg">📄</span> Factures
+      </a>
+
+      <div class="pt-4">
+        <p class="text-indigo-400 text-xs font-semibold uppercase tracking-wider px-3 mb-1">ADMIN QUICK ACTIONS</p>
+      </div>
+      <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-white/10 text-indigo-200 cursor-pointer transition text-sm">
+        <span class="text-lg">➕</span> Ajouter Entreprise
+      </a>
+      <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-white/10 text-indigo-200 cursor-pointer transition text-sm">
+        <span class="text-lg">👤</span> Ajouter Utilisateur
+      </a>
+      <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-white/10 text-indigo-200 cursor-pointer transition text-sm">
+        <span class="text-lg">💰</span> Plans Tarifaires
+      </a>
+    </nav>
+
+    <div class="p-4 border-t border-white/10">
+      <div class="flex items-center gap-3 mb-3">
+        <div class="w-8 h-8 bg-indigo-500 rounded-full flex items-center justify-center text-white text-sm font-bold">
+          {{ nom.charAt(0) }}
+        </div>
+        <div>
+          <p class="text-white text-sm font-medium">{{ nom }} {{ prenom }}</p>
+          <p class="text-indigo-300 text-xs">Administrateur</p>
+        </div>
+      </div>
+      <button (click)="logout()"
+        class="w-full flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-red-500/20 text-indigo-300 hover:text-red-300 transition text-sm border-0 bg-transparent cursor-pointer">
+        <span>🚪</span> Logout
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="flex-1 overflow-auto">
+
+    <!-- Header Section -->
+<div class="mb-6">
+  <h3 class="text-2xl font-bold text-slate-800">Admin Dashboard</h3>
+  <p class="text-slate-500 text-sm mt-1">Complete system overview and management</p>
+</div>
+
+    <!-- Content -->
+    <div class="p-8">
+
+      <!-- Header Section -->
+       <div class="mb-6">
+  <h3 class="text-2xl font-bold text-slate-800">Admin Dashboard</h3>
+  <p class="text-slate-500 text-sm mt-1">Complete system overview and management</p>
+</div>
+
+
+      <!-- Stats Cards -->
+       <div class="grid grid-cols-2 gap-5 mb-8"></div>
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100 hover:shadow-md transition">
+          <div class="flex justify-between items-start mb-3">
+            <div class="w-10 h-10 bg-indigo-100 rounded-xl flex items-center justify-center">
+              <span class="text-xl">🏢</span>
+            </div>
+            <span class="text-green-500 text-xs font-medium bg-green-50 px-2 py-1 rounded-full">↑ actif</span>
+          </div>
+          <h3 class="text-3xl font-bold text-slate-800">{{ stats.entreprises }}</h3>
+          <p class="text-slate-500 text-sm mt-1">Total Entreprises</p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100 hover:shadow-md transition">
+          <div class="flex justify-between items-start mb-3">
+            <div class="w-10 h-10 bg-green-100 rounded-xl flex items-center justify-center">
+              <span class="text-xl">👥</span>
+            </div>
+            <span class="text-green-500 text-xs font-medium bg-green-50 px-2 py-1 rounded-full">↑ actif</span>
+          </div>
+          <h3 class="text-3xl font-bold text-slate-800">{{ stats.utilisateurs }}</h3>
+          <p class="text-slate-500 text-sm mt-1">Total Utilisateurs</p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100 hover:shadow-md transition">
+          <div class="flex justify-between items-start mb-3">
+            <div class="w-10 h-10 bg-orange-100 rounded-xl flex items-center justify-center">
+              <span class="text-xl">📄</span>
+            </div>
+            <span class="text-orange-500 text-xs font-medium bg-orange-50 px-2 py-1 rounded-full">total</span>
+          </div>
+          <h3 class="text-3xl font-bold text-slate-800">{{ stats.factures }}</h3>
+          <p class="text-slate-500 text-sm mt-1">Total Factures</p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100 hover:shadow-md transition">
+          <div class="flex justify-between items-start mb-3">
+            <div class="w-10 h-10 bg-purple-100 rounded-xl flex items-center justify-center">
+              <span class="text-xl">💰</span>
+            </div>
+            <span class="text-purple-500 text-xs font-medium bg-purple-50 px-2 py-1 rounded-full">plans</span>
+          </div>
+          <h3 class="text-3xl font-bold text-slate-800">3</h3>
+          <p class="text-slate-500 text-sm mt-1">Plans Tarifaires</p>
+        </div>
+
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 mb-6">
+        <h3 class="text-base font-bold text-slate-800 mb-4">Quick Actions</h3>
+        <div class="grid grid-cols-4 gap-4">
+          <button class="flex flex-col items-center gap-3 p-5 bg-slate-50 hover:bg-indigo-50 rounded-xl transition group">
+            <div class="w-12 h-12 bg-white rounded-xl shadow-sm flex items-center justify-center text-2xl group-hover:bg-indigo-100 transition">👥</div>
+            <div class="text-center">
+              <p class="text-sm font-medium text-slate-700">User Management</p>
+              <p class="text-xs text-slate-400 mt-0.5">Add, edit users</p>
+            </div>
+          </button>
+          <button class="flex flex-col items-center gap-3 p-5 bg-slate-50 hover:bg-indigo-50 rounded-xl transition group">
+            <div class="w-12 h-12 bg-white rounded-xl shadow-sm flex items-center justify-center text-2xl group-hover:bg-indigo-100 transition">🏢</div>
+            <div class="text-center">
+              <p class="text-sm font-medium text-slate-700">Team Management</p>
+              <p class="text-xs text-slate-400 mt-0.5">Manage enterprises</p>
+            </div>
+          </button>
+          <button class="flex flex-col items-center gap-3 p-5 bg-slate-50 hover:bg-indigo-50 rounded-xl transition group">
+            <div class="w-12 h-12 bg-white rounded-xl shadow-sm flex items-center justify-center text-2xl group-hover:bg-indigo-100 transition">📋</div>
+            <div class="text-center">
+              <p class="text-sm font-medium text-slate-700">Task Management</p>
+              <p class="text-xs text-slate-400 mt-0.5">Monitor invoices</p>
+            </div>
+          </button>
+          <button class="flex flex-col items-center gap-3 p-5 bg-slate-50 hover:bg-indigo-50 rounded-xl transition group">
+            <div class="w-12 h-12 bg-white rounded-xl shadow-sm flex items-center justify-center text-2xl group-hover:bg-indigo-100 transition">⚙️</div>
+            <div class="text-center">
+              <p class="text-sm font-medium text-slate-700">System Settings</p>
+              <p class="text-xs text-slate-400 mt-0.5">Configure parameters</p>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Recent Activities -->
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
+        <h3 class="text-base font-bold text-slate-800 mb-4">Recent Activities</h3>
+        <div class="space-y-3">
+          <div class="flex items-center gap-3 p-3 rounded-xl hover:bg-slate-50 transition">
+            <div class="w-8 h-8 bg-indigo-100 rounded-full flex items-center justify-center text-sm">🏢</div>
+            <div>
+              <p class="text-sm font-medium text-slate-700">Entreprise ajoutée</p>
+              <p class="text-xs text-slate-400">Il y a quelques instants</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-3 p-3 rounded-xl hover:bg-slate-50 transition">
+            <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center text-sm">👤</div>
+            <div>
+              <p class="text-sm font-medium text-slate-700">Nouvel utilisateur créé</p>
+              <p class="text-xs text-slate-400">Il y a quelques instants</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-3 p-3 rounded-xl hover:bg-slate-50 transition">
+            <div class="w-8 h-8 bg-orange-100 rounded-full flex items-center justify-center text-sm">📄</div>
+            <div>
+              <p class="text-sm font-medium text-slate-700">Facture soumise</p>
+              <p class="text-xs text-slate-400">Il y a quelques instants</p>
+            </div>

@@ -1,0 +1,70 @@
+<div class="layout">
+  <div class="sidebar">
+    <div class="sidebar-header">
+      <h2>🏛️ État</h2>
+      <p>Ministère des Finances</p>
+    </div>
+    <nav class="sidebar-nav">
+      <a class="nav-item active">📊 Dashboard</a>
+      <a class="nav-item">📄 Toutes les Factures</a>
+      <a class="nav-item">✅ Valider Factures</a>
+      <a class="nav-item">🔍 Contrôle Conformité</a>
+    </nav>
+    <div class="sidebar-footer">
+      <button class="logout-btn" (click)="logout()">
+        🚪 Déconnexion
+      </button>
+    </div>
+  </div>
+
+  <div class="main-content">
+    <div class="header">
+      <div>
+        <h1>Dashboard État</h1>
+        <p>Bienvenue, {{ nom }} {{ prenom }}</p>
+      </div>
+      <span class="role-badge">ÉTAT</span>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card blue">
+        <div class="stat-icon">📄</div>
+        <div class="stat-info">
+          <h3>{{ stats.totalFactures }}</h3>
+          <p>Total Factures</p>
+        </div>
+      </div>
+      <div class="stat-card orange">
+        <div class="stat-icon">⏳</div>
+        <div class="stat-info">
+          <h3>{{ stats.soumises }}</h3>
+          <p>À Valider</p>
+        </div>
+      </div>
+      <div class="stat-card green">
+        <div class="stat-icon">✅</div>
+        <div class="stat-info">
+          <h3>{{ stats.validees }}</h3>
+          <p>Validées</p>
+        </div>
+      </div>
+      <div class="stat-card red">
+        <div class="stat-icon">❌</div>
+        <div class="stat-info">
+          <h3>{{ stats.rejetees }}</h3>
+          <p>Rejetées</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="actions-section">
+      <h2>Actions rapides</h2>
+      <div class="actions-grid">
+        <button class="action-btn green">✅ Valider une facture</button>
+        <button class="action-btn red">❌ Rejeter une facture</button>
+        <button class="action-btn blue">🔍 Contrôler conformité</button>
+        <button class="action-btn purple">📱 Scanner QR Code</button>
+      </div>
+    </div>
+  </div>
+</div>

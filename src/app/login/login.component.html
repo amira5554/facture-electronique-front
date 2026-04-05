@@ -1,0 +1,110 @@
+<div class="min-h-screen bg-white flex items-center justify-center p-4">
+
+  <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden border border-slate-100">
+
+    <!-- Top Banner -->
+<div class="bg-gradient-to-r from-blue-700 to-blue-500 px-8 py-6 text-center">
+  <h1 class="text-2xl font-bold text-white tracking-wide">Facture Électronique</h1>
+  <p class="text-blue-100 text-sm mt-1">Plateforme de gestion des factures — Tunisie</p>
+</div>
+
+    <!-- Form -->
+    <div class="p-8">
+
+      <h2 class="text-xl font-bold text-slate-800 mb-1">Connexion</h2>
+      <p class="text-slate-500 text-sm mb-6">Veuillez entrer vos identifiants pour accéder à votre espace.</p>
+
+      <!-- Error -->
+      <div *ngIf="errorMessage"
+        class="bg-red-50 border border-red-300 text-red-600 px-4 py-3 rounded-lg mb-4 text-sm font-medium">
+        {{ errorMessage }}
+      </div>
+
+      <form (ngSubmit)="onSubmit()">
+
+        <!-- Email -->
+        <div class="mb-5">
+          <label class="block text-sm font-semibold text-slate-700 mb-2">
+            Adresse Email
+          </label>
+          <input
+            type="email"
+            [(ngModel)]="email"
+            name="email"
+            placeholder="exemple@facture.tn"
+            required
+            style="width:100%; padding:12px 16px; border:1.5px solid #cbd5e1; border-radius:10px; font-size:14px; outline:none; color:#1e293b; background:#f8fafc;"
+            onfocus="this.style.borderColor='#2563eb'; this.style.background='#fff'"
+            onblur="this.style.borderColor='#cbd5e1'; this.style.background='#f8fafc'"
+          />
+        </div>
+
+        <!-- Mot de passe -->
+        <div class="mb-3">
+          <label class="block text-sm font-semibold text-slate-700 mb-2">
+            Mot de passe
+          </label>
+          <div style="position:relative;">
+            <input
+              [type]="showPassword ? 'text' : 'password'"
+              [(ngModel)]="motDePasse"
+              name="motDePasse"
+              placeholder="Entrez votre mot de passe"
+              required
+              style="width:100%; padding:12px 48px 12px 16px; border:1.5px solid #cbd5e1; border-radius:10px; font-size:14px; outline:none; color:#1e293b; background:#f8fafc;"
+              onfocus="this.style.borderColor='#2563eb'; this.style.background='#fff'"
+              onblur="this.style.borderColor='#cbd5e1'; this.style.background='#f8fafc'"
+            />
+            <button
+              type="button"
+              (click)="showPassword = !showPassword"
+              style="position:absolute; right:14px; top:50%; transform:translateY(-50%); background:none; border:none; cursor:pointer; color:#94a3b8;">
+              <svg *ngIf="!showPassword" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+              </svg>
+              <svg *ngIf="showPassword" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 4.411m0 0L21 21" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Mot de passe oublié -->
+        <div class="flex justify-end mb-6">
+          <a class="text-sm text-blue-600 hover:text-blue-800 cursor-pointer font-medium hover:underline">
+            Mot de passe oublié ?
+          </a>
+        </div>
+
+        <!-- Bouton Connexion -->
+        <button
+          type="submit"
+          [disabled]="isLoading"
+          style="width:100%; padding:13px; background:linear-gradient(135deg, #1d4ed8, #2563eb); color:white; border:none; border-radius:10px; font-size:15px; font-weight:600; cursor:pointer; letter-spacing:0.3px; transition:all 0.3s;">
+          {{ isLoading ? 'Connexion en cours...' : 'Se connecter' }}
+        </button>
+
+      </form>
+
+      <!-- Divider -->
+      <div class="flex items-center gap-3 my-5">
+        <div class="flex-1 h-px bg-slate-200"></div>
+        <span class="text-slate-400 text-sm">ou</span>
+        <div class="flex-1 h-px bg-slate-200"></div>
+      </div>
+
+      <!-- Créer compte -->
+      <button
+        style="width:100%; padding:13px; background:white; color:#2563eb; border:1.5px solid #2563eb; border-radius:10px; font-size:15px; font-weight:600; cursor:pointer; transition:all 0.3s;">
+        Créer un compte
+      </button>
+
+      <!-- Footer -->
+      <p class="text-center text-slate-400 text-xs mt-6">
+        © 2026 Facture Électronique — République Tunisienne
+      </p>
+
+    </div>
+  </div>
+</div>
